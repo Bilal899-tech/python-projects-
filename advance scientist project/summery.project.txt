@@ -1,0 +1,44 @@
+====================================================
+NEXAGAZE SUPREME FOUNDER OS - DOCUMENT TWIN v2.0
+====================================================
+
+PROJECT OVERVIEW:
+This is the evolved Nexagaze Smart Document Digital Twin System. It now features a full graphical interface (GUI) with Role-Based Access Control (RBAC), AI Chat, and a Supreme Leader Dashboard for staff management.
+
+NEW POWER FEATURES:
+1. Role-Based Access (RBAC):
+   - RED MARK (Admin): Strictly for the Supreme Leader.
+   - BLUE MARK (Senior): Accessible by Senior Scientists.
+   - GREEN MARK (Normal): General access for all staff.
+2. AI Chat Interface: Chat with the algorithm to search for scientists, topics, or elements.
+3. Auto-Placing & Auto-Add: The system flags unknown information for future tracking.
+4. Supreme Leader Dashboard: Add new staff, set salaries, and control the entire organization.
+
+HOW IT WORKS:
+- 'create.py': Generates the raw scientific data.
+- 'index.py': The core engine that renames files and assigns security markers (Red/Blue/Green).
+- 'app.py': The primary interface powered by Streamlit for interactive management.
+
+HOW TO RUN THE INTERFACE:
+Step 1: Install dependencies
+   Run: python -m pip install streamlit pandas
+
+Step 2: Initialize Data
+   Run: python create.py
+   Run: python index.py
+
+Step 3: Launch the OS
+   Run: python -m streamlit run app.py
+
+HOW TO USE:
+- Login as 'Supreme Leader' to see all documents and manage staff.
+- Use the 'AI Chat' tab to search for "Iron" or specific scientist names.
+- Documents are automatically organized and color-coded based on security clearance.
+
+THE FOUNDER'S EDGE:
+- 0 PKR Cost: No external cloud fees.
+- Supreme Privacy: No data leaves your local vault.
+- Total Control: You decide who sees what and how much they get paid.
+
+"A Supreme Leader doesn't just manage documents; they control the flow of information."
+====================================================

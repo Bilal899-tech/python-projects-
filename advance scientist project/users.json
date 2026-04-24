@@ -1,0 +1,23 @@
+[
+    {
+        "name": "Supreme Leader",
+        "position": "Founder",
+        "salary": "Infinite",
+        "access_level": "Admin",
+        "color_mark": "Red"
+    },
+    {
+        "name": "Dr. Arshad",
+        "position": "Senior Scientist",
+        "salary": "500,000 PKR",
+        "access_level": "Senior",
+        "color_mark": "Blue"
+    },
+    {
+        "name": "Scientist Faisal",
+        "position": "Junior Researcher",
+        "salary": "150,000 PKR",
+        "access_level": "Normal",
+        "color_mark": "Green"
+    }
+]

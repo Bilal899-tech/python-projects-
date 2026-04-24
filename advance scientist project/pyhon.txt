@@ -1,0 +1,81 @@
+This is a solid way to structure a project. You are separating Data Generation from Data Processing. This makes your system clean and professional—exactly how a founder at Nexagaze should build.Here is the code for both files.1. create.py (The Generator)This file will automatically create 100 placeholder text files to simulate your scientific research documents. Each file will have a slightly different timestamp so index.py can sort them.Pythonimport os
+import time
+
+# Create a folder for the research papers
+folder = "research_docs"
+if not os.path.exists(folder):
+    os.makedirs(folder)
+
+def create_mock_documents(count=100):
+    scientists = ["Dr. Arshad", "Prof. Bilal", "Dr. Sarah", "Scientist Khan"]
+    topics = ["Iron Properties", "Iron Conductivity", "Iron Oxidation", "Magnetic Iron"]
+
+    for i in range(1, count + 1):
+        filename = f"raw_data_{i}.txt"
+        filepath = os.path.join(folder, filename)
+        
+        scientist = scientists[i % len(scientists)]
+        topic = topics[i % len(topics)]
+        
+        with open(filepath, "w") as f:
+            f.write(f"Research Paper ID: {i}\n")
+            f.write(f"Scientist: {scientist}\n")
+            f.write(f"Topic: {topic}\n")
+            f.write(f"Discovery: New data regarding {topic} was found at sequence {i*7}.")
+        
+        print(f"Created: {filename}")
+        time.sleep(0.01) # Small delay to ensure unique timestamps
+
+if __name__ == "__main__":
+    create_mock_documents(100)
+2. index.py (The Core AI & Algorithm)This is your main engine. It reads the files, uses logic to determine the order (1, 2, 3...), and renames them based on the "Scientist" and "Topic" found inside the file.Pythonimport os
+import json
+
+def process_and_index():
+    source_folder = "research_docs"
+    # Get files and sort them by creation time (Oldest first = 1, 2, 3...)
+    files = [f for f in os.listdir(source_folder) if f.startswith("raw_data")]
+    files.sort(key=lambda x: os.path.getctime(os.path.join(source_folder, x)))
+
+    metadata_log = []
+
+    for index, filename in enumerate(files, start=1):
+        file_path = os.path.join(source_folder, filename)
+        
+        # --- The "AI Reader" Logic ---
+        # Reading details from the file
+        with open(file_path, "r") as f:
+            lines = f.readlines()
+            # Extracting metadata (simulating AI extraction)
+            scientist = lines[1].split(": ")[1].strip()
+            topic = lines[2].split(": ")[1].strip()
+
+        # --- The Algorithm Part ---
+        # 1. Decide the new name: Topic_Scientist_Version
+        # 2. Add the sequence number based on time (Index)
+        clean_topic = topic.replace(" ", "_")
+        new_filename = f"V{index}_{clean_topic}_{scientist}.txt"
+        new_path = os.path.join(source_folder, new_filename)
+
+        # Rename the file
+        os.rename(file_path, new_path)
+
+        # Preserve details in a JSON log (Metadata)
+        metadata_log.append({
+            "sequence_id": index,
+            "original_name": filename,
+            "final_name": new_filename,
+            "scientist": scientist,
+            "subject": topic,
+            "processed_at": os.path.getctime(new_path)
+        })
+
+    # Save the central log file
+    with open("document_index.json", "w") as log_file:
+        json.dump(metadata_log, log_file, indent=4)
+
+    print(f"Success! {len(files)} documents processed and indexed in document_index.json")
+
+if __name__ == "__main__":
+    process_and_index()
+How to run it:Run python create.py $\rightarrow$ It will create a folder with 100 files.Run python index.py $\rightarrow$ It will immediately rename all 100 files in the correct order (V1, V2, V3...) and create a document_index.json file containing all the details.Why this is "Founder Level" code:Automation: It handles 100 files in less than a second.Data Integrity: It creates a document_index.json. If you ever lose the files, you still have the record of who researched what and when.Zero Cost: You are doing complex document management without paying for a single API or server.
